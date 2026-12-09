@@ -34,7 +34,7 @@ nav.tabs{display:flex;gap:4px;padding:0 20px;background:#0b5c8a}
 nav.tabs button{background:transparent;border:0;color:#cfe3f0;border-radius:8px 8px 0 0;padding:10px 18px;font-weight:600}
 nav.tabs button.on{background:var(--bg);color:var(--ink)}
 main{max-width:1350px;margin:0 auto;padding:16px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .stat b{display:block;font-size:22px}
 .stat span{color:var(--muted);font-size:13px}
@@ -216,6 +216,83 @@ body.drag-pdf::after{content:"Largue o PDF para criar o pedido";position:fixed;i
 .presbox{background:var(--pri2);border:1px solid var(--pri);color:var(--ink);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:13px}
 .presbox b{color:var(--pri)}
 .presmark{color:var(--pri);cursor:help;margin-right:4px}
+.menu-btn{display:none;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)}
+/* ===== Ecrãs grandes (≥ 1600 px) ===== */
+@media (min-width:1400px){main{max-width:1560px}}
+@media (max-width:1500px){#lista .c-pais{display:none}}
+@media (min-width:1600px){main{max-width:1680px}.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,600px),1fr))}.ch-box{height:320px}}
+/* ===== Tablet e portáteis pequenos (≤ 1100 px) ===== */
+@media (max-width:1100px){
+  main{padding:12px}
+  #lista table{min-width:0}
+  #lista .c-np,#lista .c-cj,#lista .c-pais,#lista .c-docs{display:none}
+  th,td{padding:8px;font-size:13px}
+  .dlg{max-width:100%}
+  .charts{grid-template-columns:1fr}
+}
+/* ===== Ecrã médio: menu recolhido (≤ 820 px) ===== */
+@media (max-width:820px){
+  header{padding:10px 14px;gap:8px}
+  header h1{min-width:0}
+  .menu-btn{display:inline-block}
+  header .acts{display:none;width:100%;flex-direction:column;align-items:stretch;gap:6px;padding-top:6px}
+  header.aberto .acts{display:flex}
+  header .acts button{width:100%;text-align:left;padding:10px 14px}
+  header .acts .net,header .acts .user{align-self:flex-start}
+  nav.tabs{overflow-x:auto;flex-wrap:nowrap;padding:0 8px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{white-space:nowrap;padding:10px 12px}
+  #lista .c-ent,#lista .c-emi{display:none}
+}
+/* ===== Telemóvel (≤ 640 px): lista em cartões, formulário em ecrã inteiro ===== */
+@media (max-width:640px){
+  body{font-size:14px}
+  main{padding:8px}
+  .stats{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px;scroll-snap-type:x proximity}
+  .stat{flex:0 0 118px;padding:8px 10px;scroll-snap-align:start}.stat b{font-size:18px}.stat span{font-size:12px}
+  .gblk .stats{flex-wrap:wrap}.gblk .stat{flex:1 1 118px}
+  .panel{padding:10px}
+  .searchbar>button{flex:1}
+  /* lista: cada pedido é um cartão */
+  #lista .tablewrap{background:none;border:0;max-height:none;overflow:visible}
+  #lista table,#lista tbody{display:block;min-width:0}
+  #lista thead{display:none}
+  #lista tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  #lista tbody td{border:0;padding:3px 0;font-size:13px;min-width:0;overflow-wrap:anywhere}
+  #lista tbody td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);font-weight:600}
+  #lista tbody td.c-dist{grid-column:1/-1;font-size:15px}
+  #lista tbody td.c-dist::before{display:none}
+  #lista tbody td.c-sol{grid-column:1/-1}
+  #lista tbody td.c-ent,#lista tbody td.c-emi{display:block}
+  #lista tbody td:empty,#lista tbody td.vazio{display:none}
+  #lista tbody td.empty{grid-column:1/-1}
+  /* formulário e janelas em ecrã inteiro */
+  .modal{padding:0}
+  .dlg{border-radius:0;min-height:100%;box-shadow:none}
+  .dlg-h{position:sticky;top:0;background:var(--card);z-index:2;padding:10px 12px}
+  .dlg-h h2{font-size:16px}
+  .dlg-b{padding:10px}
+  .dlg-f{position:sticky;bottom:0;background:var(--card);z-index:2;padding:8px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+  .dlg-f button{flex:1 1 auto}
+  .dlg-f .sp{display:none}
+  fieldset{padding:10px}
+  .dec label{min-width:calc(50% - 4px)}
+  .dec span{padding:8px}
+  .mx{min-width:470px}.mx tbody th{width:110px}
+  .ch-box{height:230px}
+  .gsecs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .gsecs button{white-space:nowrap}
+  .mapview{height:65vh}
+  .addu{grid-template-columns:1fr!important}
+}
+/* ===== Ecrãs táteis: alvos maiores e sem zoom automático nos campos ===== */
+@media (pointer:coarse){
+  input,select,textarea{font-size:16px}
+  button{min-height:40px}
+  .chip span{padding:8px 14px}
+  .mx td input{width:22px;height:22px}
+  th[data-k]{padding-top:12px;padding-bottom:12px}
+}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c2733;color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:20}
 #toast.show{opacity:1}
 #printArea{display:none}
@@ -317,7 +394,8 @@ const ADMINS_FIXOS = ["nuno.mm.prazeres@azores.gov.pt"];
 <header>
   <img class="logo" src="data:image/png;base64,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" alt="Logótipo" title="Ver mapa das áreas" onclick="verMapa()">
   <h1>Rampa-P</h1>
-  <div class="acts">
+  <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰ Menu</button>
+  <div class="acts" id="acts">
     <span class="net" id="net">A ligar…</span>
     <span class="user" id="userLbl"></span>
     <button class="b-new so-edit" onclick="abrir()">+ Novo pedido</button>
@@ -467,8 +545,13 @@ const ADMINS_FIXOS = ["nuno.mm.prazeres@azores.gov.pt"];
       <h3>🔢 Numeração das autorizações</h3>
       <p class="small">O N.º de Autorização é atribuído automaticamente, em sequência, quando um pedido é guardado como <b>Autorizado</b> (formato <code>RAMPA-P-AAAA-NNN</code>; a numeração recomeça em cada ano). A app nunca atribui um número igual ou inferior ao maior já registado nesse ano.
       Se forem emitidas autorizações fora da app, indique aqui o último número usado.</p>
+      <div class="addu" style="grid-template-columns:2fr auto;margin-bottom:12px">
+        <label class="f">Ano usado nas novas autorizações<select id="anoNumSel"></select></label>
+        <button onclick="gravarAnoNum()">Gravar</button>
+      </div>
+      <p class="small" id="anoNumInfo" style="margin:-4px 0 12px"></p>
       <div class="addu" style="grid-template-columns:1fr 1fr auto">
-        <label class="f">Ano<input id="cntAno" type="number" min="2020" max="2100" oninput="mostrarContador()"></label>
+        <label class="f">Acertar contador do ano<input id="cntAno" type="number" min="2020" max="2100" oninput="mostrarContador()"></label>
         <label class="f">Último n.º atribuído<input id="cntUlt" type="number" min="0"></label>
         <button onclick="gravarContador()">Gravar</button>
       </div>
@@ -540,7 +623,7 @@ const ADMINS_FIXOS = ["nuno.mm.prazeres@azores.gov.pt"];
     <div class="mxw"><table class="mx" id="mxSol"></table></div>
     <div class="mxsum" id="sumSol"></div>
     <div class="grid" style="margin-top:12px">
-     <label class="f">Período pedido — início<input type="date" name="periodoIni" oninput="checkPeriodo();atualizarDup()"></label>
+     <label class="f">Período pedido — início<input type="date" name="periodoIni" oninput="checkPeriodo();atualizarDup();hintNAut()"></label>
      <label class="f">Período pedido — fim<input type="date" name="periodoFim" oninput="checkPeriodo();atualizarDup()"><span class="hint" id="perHint"></span></label>
     </div>
     <div class="legenda small"></div>
@@ -587,7 +670,7 @@ const ADMINS_FIXOS = ["nuno.mm.prazeres@azores.gov.pt"];
      <div class="legenda small"></div>
     </div>
     <div class="grid hide" id="boxEmi" style="margin-top:12px">
-     <label class="f">Validade<input type="date" name="validade"><span class="small">Preenchida automaticamente até 31/12 do ano da Dt. emissão (pode alterar)</span></label>
+     <label class="f">Validade<input type="date" name="validade" oninput="hintNAut()"><span class="small">Preenchida automaticamente com o fim do período pedido (ou 31/12 do ano da licença) — pode alterar</span></label>
     </div>
    </fieldset>
 
@@ -854,7 +937,7 @@ function ouvirConfig(){
     document.body.classList.remove("role-admin","role-utilizador","role-consulta");document.body.classList.add("role-"+r);
     $("#userLbl").innerHTML=`👤 ${esc(sess.nome)}<span class="role">${{admin:"Admin",utilizador:"Utilizador",consulta:"Consulta"}[r]}</span>`;
     if(!col)ligar();else if(mudou)render();
-    renderUsers();renderFeriados();if(col)render();
+    renderUsers();renderFeriados();mostrarContador();hintNAut();if(col)render();
     if(r==="consulta"&&!$("#reciclagem").classList.contains("hide"))tab("lista");
     if(r!=="admin"&&!$("#utilizadores").classList.contains("hide"))tab("lista");
   },err=>{console.error(err);if(err.code==="permission-denied")semAcesso();else ecraMsg("Erro de ligação",esc(err.message),[["Tentar de novo",()=>location.reload(),true],["Sair",()=>auth.signOut()]])});
@@ -1000,7 +1083,7 @@ function toggleDec(){
   $("#boxConcl").classList.toggle("hide",v!=="Concluído");
   $("#boxAut").classList.toggle("hide",v!=="Autorizado");
   $("#boxEmi").classList.toggle("hide",v!=="Autorizado");
-  if(v==="Autorizado")syncAut();
+  if(v==="Autorizado"){syncAut();if(!$("#frm").validade.value)autoValidade()}
   hintNAut();
 }
 /* ================= DUPLICADOS ================= */
@@ -1102,7 +1185,8 @@ function atualizarDup(){
 }
 function abrirOutro(id){if(confirm("Abrir o outro pedido? As alterações não guardadas neste formulário perdem-se."))abrir(id)}
 
-function autoValidade(){const f=$("#frm"),d=f.dtEmissao.value;if(d)f.validade.value=d.slice(0,4)+"-12-31"}
+function autoValidade(){const f=$("#frm");if(f.periodoFim.value){f.validade.value=f.periodoFim.value;return}
+  const fixo=+(cfg&&cfg.anoNum),d=f.periodoIni.value||f.dtEmissao.value;if(fixo||d)f.validade.value=(fixo||d.slice(0,4))+"-12-31"}
 /* ================= ALERTA: PARADOS NA DRP ================= */
 function limiteDRP(){const v=parseInt(ls("pp_limDRP"),10);return v>0?v:30}
 function setLimiteDRP(v){v=parseInt(v,10);if(v>0){ls("pp_limDRP",String(v));render()}}
@@ -1138,7 +1222,9 @@ function validarNif(){const v=$("#frm").nif.value.trim();$("#nifHint").textConte
 const PREF_AUT="RAMPA-P", CNT_COL="rampap_contadores";
 let contadores={},unsubCnt=null;
 const fmtNAut=(ano,n)=>`${PREF_AUT}-${ano}-${String(n).padStart(3,"0")}`;
-const anoAut=()=>{const e=$("#frm").dtEmissao.value;return +(e?e.slice(0,4):new Date().getFullYear())};
+// ano da numeração: o fixado pelo administrador; senão o ano da licença (início do período pedido → validade → emissão → ano atual)
+function anoLicenca(){const f=$("#frm");const d=f.periodoIni.value||f.validade.value||f.dtEmissao.value;return +(d?d.slice(0,4):new Date().getFullYear())}
+const anoAut=()=>+(cfg&&cfg.anoNum)||anoLicenca();
 function maxNAut(ano){ // maior n.º já usado nesse ano (registos, reciclagem e observações)
   let mx=0;const re=/RAMPA[\s_-]*P[\s_-]*(\d{4})[\s_-]+(\d+)/gi;
   todos.forEach(r=>{[r.nAut,r.observacoes].forEach(t=>{let m;re.lastIndex=0;while(m=re.exec(t||""))if(+m[1]===ano)mx=Math.max(mx,+m[2])})});
@@ -1151,7 +1237,8 @@ function hintNAut(){
   const ad=f.tipoPedido&&f.tipoPedido.value==="Adenda";
   f.nAut.closest("label").style.display=ad?"none":"";
   if(ad){h.textContent="";return}
-  h.textContent=f.decisao.value==="Autorizado"&&!f.nAut.value.trim()?`Atribuído automaticamente ao guardar (próximo previsto: ${proxNAut(anoAut())})`:"";
+  const a=anoAut(),fixo=+(cfg&&cfg.anoNum);
+  h.textContent=f.decisao.value==="Autorizado"&&!f.nAut.value.trim()?`Atribuído automaticamente ao guardar (próximo previsto: ${proxNAut(a)} — ${fixo?"ano fixado pelo administrador":"ano da licença"})`:"";
 }
 function desbloquearNAut(){
   if(sess.role!=="admin")return;
@@ -1168,11 +1255,18 @@ async function atribuirNAut(ano){
   return fmtNAut(ano,n);
 }
 function ouvirContador(){
-  if(unsubCnt)unsubCnt();const ano=new Date().getFullYear();
-  unsubCnt=db.collection(CNT_COL).doc("aut_"+ano).onSnapshot(d=>{contadores[ano]=d.exists?(d.data().ultimo||0):0;hintNAut();mostrarContador()},()=>{});
+  if(unsubCnt)unsubCnt();
+  unsubCnt=db.collection(CNT_COL).onSnapshot(sn=>{sn.docs.forEach(d=>{const x=d.data();if(x&&x.ano)contadores[x.ano]=x.ultimo||0});hintNAut();mostrarContador()},()=>{});
 }
 function mostrarContador(){
   if(!sess||sess.role!=="admin"||!$("#cntAno"))return;
+  const sel=$("#anoNumSel"),atual=new Date().getFullYear(),fixo=+(cfg&&cfg.anoNum)||0;
+  if(document.activeElement!==sel){
+    const anos=[...new Set([atual-1,atual,atual+1,atual+2,fixo].filter(Boolean))].sort();
+    sel.innerHTML=`<option value="">Automático — ano da licença (início do período pedido ou validade)</option>`+anos.map(a=>`<option value="${a}" ${a===fixo?"selected":""}>${a} (fixo)</option>`).join("");
+  }
+  $("#anoNumInfo").innerHTML=fixo?`⚠ Todas as novas autorizações recebem número de <b>${fixo}</b>, seja qual for a data — próximo: <b>${proxNAut(fixo)}</b>. Volte a “Automático” quando já não for preciso.`
+    :`Em automático, uma licença para 2027 emitida em dezembro de 2026 recebe número de 2027 (próximo de ${atual+1}: <b>${proxNAut(atual+1)}</b>; de ${atual}: <b>${proxNAut(atual)}</b>).`;
   if(!$("#cntAno").value)$("#cntAno").value=new Date().getFullYear();
   const ano=+$("#cntAno").value,usado=Math.max(maxNAut(ano),contadores[ano]||0);
   if(document.activeElement!==$("#cntUlt"))$("#cntUlt").value=usado;
@@ -1196,6 +1290,10 @@ function addFeriado(){
   gravarFeriados(c=>{c.feriados=c.feriados.filter(f=>f.d!==d);c.feriados.push({d,n})}).then(()=>{$("#ferData").value="";$("#ferNome").value="";toast("Feriado acrescentado — os prazos foram recalculados")}).catch(()=>{});
 }
 function removerFeriado(d){if(!confirm("Remover este feriado?"))return;gravarFeriados(c=>{c.feriados=c.feriados.filter(f=>f.d!==d)}).then(()=>toast("Feriado removido")).catch(()=>{})}
+function gravarAnoNum(){
+  const v=$("#anoNumSel").value;
+  gravarCfg(c=>{c.anoNum=v?+v:null}).then(()=>{toast(v?`Novas autorizações numeradas em ${v}`:"Numeração automática (ano da licença)");mostrarContador();hintNAut()}).catch(()=>{});
+}
 async function gravarContador(){
   const ano=+$("#cntAno").value,ult=+$("#cntUlt").value,mx=maxNAut(ano);
   if(!ano||ult<0){alert("Indique o ano e o último número.");return}
@@ -1593,6 +1691,7 @@ function render(){
     <td>${esc(r.embarcacao)}</td><td>${esc(r.cjId)}</td><td>${esc(r.pais)}</td><td>${htmlMap(mapa(r,"sol"))}${r.periodoIni||r.periodoFim?`<div class="small">📅 ${fmt(r.periodoIni)||"…"} a ${fmt(r.periodoFim)||"…"}</div>`:""}</td>
     <td>${docsCel(r)}</td><td>${tempoTxt(r)}</td><td>${tag(r.decisao)}${ehAdenda(r)?`<div><span class="tag t-ad">Adenda à ${esc(r.adendaDe)}</span></div>`:r.decisao==="Autorizado"&&r.nAut?`<div class="small">N.º ${esc(r.nAut)}${adendasDe(r).length?` · <b>${adendasDe(r).length} adenda${adendasDe(r).length>1?"s":""}</b>`:""}</div>`:""}</td><td>${dtEmiCel(r)}</td><td>${r.decisao==="Autorizado"?valTag(vigente(r)):""}</td></tr>`).join("")
     :`<tr><td colspan="13" class="empty">${primeiraCarga?"A carregar…":dados.length?"Nenhum pedido corresponde à pesquisa.":"Ainda não há pedidos. Clique em “+ Novo pedido”."}</td></tr>`;
+  rotularLista();
   $("#info").textContent=`${lst.length} de ${dados.length} pedidos${n||F.q?" (pesquisa ativa)":""}.`;
   $("#stats").innerHTML=statsHTML(lst);
   const par=dados.filter(parado),lim=limiteDRP(),al=$("#alertaDRP");
@@ -1758,6 +1857,17 @@ function statsHTML(lst){
 }
 $$("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;ordem.dir=ordem.k===k?-ordem.dir:1;ordem.k=k;render()});
 
+function toggleMenu(forcar){const h=document.querySelector("header"),ab=forcar!==undefined?forcar:!h.classList.contains("aberto");
+  h.classList.toggle("aberto",ab);$("#menuBtn").setAttribute("aria-expanded",ab);$("#menuBtn").textContent=ab?"✕ Fechar":"☰ Menu"}
+// fecha o menu depois de escolher uma ação
+document.addEventListener("click",e=>{const h=document.querySelector("header");if(h&&h.classList.contains("aberto")&&e.target.closest("#acts button"))toggleMenu(false)});
+const COLS_LISTA=[["c-dist","Distribuição"],["c-ent","Data Entrada"],["c-np","N.º Pedido"],["c-tit","Titular"],["c-emb","Embarcação"],["c-cj","Conj. Identificação"],["c-pais","País"],
+  ["c-sol","Solicitado"],["c-docs","Docs"],["c-tdrp","Tempo DRP"],["c-dec","Decisão"],["c-emi","Dt. Emissão"],["c-val","Validade"]];
+function rotularLista(){
+  $$("#lista thead th").forEach((th,i)=>{if(COLS_LISTA[i])th.classList.add(COLS_LISTA[i][0])});
+  $$("#tb tr").forEach(tr=>{const td=tr.children;if(td.length<COLS_LISTA.length)return;
+    COLS_LISTA.forEach(([c,l],i)=>{const x=td[i];x.classList.add(c);x.dataset.label=l;if(!x.textContent.trim())x.classList.add("vazio")})});
+}
 function tab(t){
   const T={lista:"#tabL",graficos:"#tabG",reciclagem:"#tabR",utilizadores:"#tabU"};
   Object.entries(T).forEach(([k,b])=>{$("#"+k).classList.toggle("hide",k!==t);$(b).classList.toggle("on",k===t)});
@@ -1993,6 +2103,7 @@ function tabelaHTML(d){
   return `<table><thead><tr><th></th>${d.ds.map(s=>`<th class="n">${esc(s.label)}</th>`).join("")}</tr></thead><tbody>${
     d.labels.map((l,i)=>`<tr><td>${esc(l)}</td>${d.ds.map(s=>`<td class="n">${s.data[i]??"—"}${s.data[i]!=null&&d.unit?d.unit:""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
+addEventListener("orientationchange",()=>setTimeout(()=>{if(!$("#graficos").classList.contains("hide"))renderCharts()},300));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(!$("#graficos").classList.contains("hide"))renderCharts()});
 
 /* ================= IMPRESSÃO / EXPORTAÇÃO ================= */
@@ -2247,7 +2358,7 @@ function interpretarExcel(aoa){
     // coerência
     if(r.autMap&&r.solMap){Object.entries(r.autMap).forEach(([a,ts])=>{const fora=ts.filter(t=>!(r.solMap[a]||[]).includes(t));
       if(fora.length){av.push(`autorizado não solicitado em ${a}: ${fora.map(abr).join(", ")} — acrescentado ao solicitado`);r.solMap[a]=ARTES.filter(t=>[...(r.solMap[a]||[]),...fora].includes(t))}})}
-    if(r.decisao==="Autorizado"&&r.dtEmissao&&!r.validade)r.validade=r.dtEmissao.slice(0,4)+"-12-31";
+    if(r.decisao==="Autorizado"&&!r.validade&&(r.periodoFim||r.periodoIni||r.dtEmissao))r.validade=r.periodoFim||((r.periodoIni||r.dtEmissao).slice(0,4)+"-12-31");
     if(r.decisao==="Indeferido"&&!r.justificacao)av.push("indeferido sem justificação");
     if(r.dtOficio){if(!r.dtEmissao)r.dtEmissao=r.dtOficio;delete r.dtOficio}
     if(r.decisao!=="Autorizado"&&r.validade){av.push("validade ignorada (só para autorizados)");r.validade=""}
@@ -2379,7 +2490,7 @@ async function modeloExcel(){
     ["Dt. Processamento","Data de envio para assinatura."],
     ["Dt Emissão","Data de assinatura — da autorização ou, nos indeferidos, do ofício."],
     ["Dt. Envio ao Requerente","Data de envio da autorização / ofício ao requerente."],
-    ["Validade","Só para pedidos Autorizados. Se ficar vazia, fica 31/12 do ano da Dt Emissão."],
+    ["Validade","Só para pedidos Autorizados. Se ficar vazia, fica com o fim do período pedido ou 31/12 do ano da licença."],
     ["Tempo Exec. DRP, Dias até Processamento/Envio, Registado por, Última alteração por","Calculados pela app — são ignorados ao importar."],
     ["Alternativa","Pode usar as colunas “Áreas Solicitadas” + “Artes Solicitadas” (e “Áreas/Artes Autorizadas”) em vez das colunas área: artes."]];
   const wa=XLSX.utils.aoa_to_sheet(ajuda);wa["!cols"]=[{wch:34},{wch:110}];XLSX.utils.book_append_sheet(wb,wa,"Instruções");
