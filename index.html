@@ -50,7 +50,29 @@ textarea{min-height:70px;resize:vertical}
 input[readonly]{background:var(--pri2);font-weight:600}
 .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:70vh}
 table{border-collapse:collapse;width:100%}
-#lista table{min-width:1050px}
+#lista table{width:max-content;min-width:100%}
+#lista td{white-space:nowrap}
+#lista td.w{white-space:normal;min-width:190px;max-width:300px}
+#lista td.w .lt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#lista td.c-tit,#lista td.c-emb{white-space:normal;min-width:150px;max-width:220px}
+#lista th.c-dist,#lista td.c-dist{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
+#lista td.c-dist{background:var(--card)}
+#lista tr:hover td.c-dist{background:var(--pri2)}
+#lista thead th.c-dist{z-index:3}
+#lista th.grp,#lista td.grp{border-left:2px solid var(--line)}
+#lista .tablewrap{scrollbar-width:auto;scrollbar-color:var(--pri) var(--pri2)}
+#lista .tablewrap::-webkit-scrollbar,.hscroll::-webkit-scrollbar{height:14px;width:12px}
+#lista .tablewrap::-webkit-scrollbar-thumb,.hscroll::-webkit-scrollbar-thumb{background:var(--pri);border-radius:8px;border:3px solid var(--pri2)}
+#lista .tablewrap::-webkit-scrollbar-track,.hscroll::-webkit-scrollbar-track{background:var(--pri2);border-radius:8px}
+.hscroll{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px;scrollbar-width:auto;scrollbar-color:var(--pri) var(--pri2)}
+.hscroll>div{height:1px}
+.lbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.lbar #lDica{flex:1}
+.lbar .vista{display:none;gap:4px}
+.lbar .vista button.on,.lbar .hbtns button:active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.hbtns{display:flex;gap:4px;margin-left:auto}
+#lista td.empty{white-space:normal;text-align:left}
+#lista td.empty>span{position:sticky;left:12px;display:inline-block;max-width:calc(100vw - 60px)}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
 th{background:var(--pri2);position:sticky;top:0;white-space:nowrap;user-select:none}
 th[data-k]{cursor:pointer}
@@ -219,13 +241,10 @@ body.drag-pdf::after{content:"Largue o PDF para criar o pedido";position:fixed;i
 .menu-btn{display:none;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)}
 /* ===== Ecrãs grandes (≥ 1600 px) ===== */
 @media (min-width:1400px){main{max-width:1560px}}
-@media (max-width:1500px){#lista .c-pais{display:none}}
 @media (min-width:1600px){main{max-width:1680px}.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,600px),1fr))}.ch-box{height:320px}}
 /* ===== Tablet e portáteis pequenos (≤ 1100 px) ===== */
 @media (max-width:1100px){
   main{padding:12px}
-  #lista table{min-width:0}
-  #lista .c-np,#lista .c-cj,#lista .c-pais,#lista .c-docs{display:none}
   th,td{padding:8px;font-size:13px}
   .dlg{max-width:100%}
   .charts{grid-template-columns:1fr}
@@ -242,7 +261,6 @@ body.drag-pdf::after{content:"Largue o PDF para criar o pedido";position:fixed;i
   nav.tabs{overflow-x:auto;flex-wrap:nowrap;padding:0 8px;scrollbar-width:none}
   nav.tabs::-webkit-scrollbar{display:none}
   nav.tabs button{white-space:nowrap;padding:10px 12px}
-  #lista .c-ent,#lista .c-emi{display:none}
 }
 /* ===== Telemóvel (≤ 640 px): lista em cartões, formulário em ecrã inteiro ===== */
 @media (max-width:640px){
@@ -254,18 +272,22 @@ body.drag-pdf::after{content:"Largue o PDF para criar o pedido";position:fixed;i
   .panel{padding:10px}
   .searchbar>button{flex:1}
   /* lista: cada pedido é um cartão */
-  #lista .tablewrap{background:none;border:0;max-height:none;overflow:visible}
-  #lista table,#lista tbody{display:block;min-width:0}
-  #lista thead{display:none}
-  #lista tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
-  #lista tbody td{border:0;padding:3px 0;font-size:13px;min-width:0;overflow-wrap:anywhere}
-  #lista tbody td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);font-weight:600}
-  #lista tbody td.c-dist{grid-column:1/-1;font-size:15px}
-  #lista tbody td.c-dist::before{display:none}
-  #lista tbody td.c-sol{grid-column:1/-1}
-  #lista tbody td.c-ent,#lista tbody td.c-emi{display:block}
-  #lista tbody td:empty,#lista tbody td.vazio{display:none}
-  #lista tbody td.empty{grid-column:1/-1}
+  #lista.cartoes .tablewrap{background:none;border:0;max-height:none;overflow:visible}
+  #lista.cartoes table,#lista.cartoes tbody{display:block;min-width:0}
+  #lista.cartoes thead{display:none}
+  #lista.cartoes tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  #lista.cartoes tbody td{white-space:normal;max-width:none;position:static;box-shadow:none;background:none;border:0;padding:3px 0;font-size:13px;min-width:0;overflow-wrap:anywhere}
+  #lista.cartoes tbody td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);font-weight:600}
+  #lista.cartoes tbody td.c-dist{grid-column:1/-1;font-size:15px}
+  #lista.cartoes tbody td.c-dist::before{display:none}
+  #lista.cartoes tbody td.c-sol{grid-column:1/-1}
+  #lista.cartoes tbody td:empty,#lista.cartoes tbody td.vazio{display:none!important}
+  #lista.cartoes tbody td.empty{grid-column:1/-1}
+  #lista.cartoes tbody td:not(.cc):not(.empty){display:none}
+  #lista.cartoes .hscroll,#lista.cartoes .hbtns,#lista.cartoes #lDica{display:none}
+  .lbar .vista{display:flex}
+  .lbar #lDica{flex:1 1 100%}
+  #lista .tablewrap{max-height:none}
   /* formulário e janelas em ecrã inteiro */
   .modal{padding:0}
   .dlg{border-radius:0;min-height:100%;box-shadow:none}
@@ -319,6 +341,9 @@ body.drag-pdf::after{content:"Largue o PDF para criar o pedido";position:fixed;i
   .pf table.lst th{width:auto;font-size:9.5px;padding:3px 4px;white-space:normal}
   .pf table.lst td{font-size:9.5px;padding:3px 4px}
   .pf table.lst tr{page-break-inside:avoid}
+  .pf table.lst td{vertical-align:top;line-height:1.3}
+  .pf table.lst td i{font-style:normal;color:#555}
+  .pf table.lst td b.d{font-size:10px}
   .pf .kp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
   .pf .kp div{border:1px solid #999;border-radius:4px;padding:4px 10px;font-size:11px}
   .pf .kp b{display:block;font-size:15px}
@@ -474,14 +499,15 @@ const ADMINS_FIXOS = ["nuno.mm.prazeres@azores.gov.pt"];
   <section id="lista">
     <div class="alerta hide" id="alertaDRP"></div>
     <div class="stats" id="stats"></div>
-    <div class="tablewrap">
+    <div class="lbar">
+      <span class="small" id="lDica">⇆ Use a barra de deslocamento para ver todos os dados de cada pedido.</span>
+      <span class="vista" id="vistaBox"><button class="b-sm on" id="vTab" onclick="setVista('tabela')">▦ Tabela completa</button><button class="b-sm" id="vCar" onclick="setVista('cartoes')">▤ Cartões</button></span>
+      <span class="hbtns"><button class="b-sm" onclick="rolarLista(-1)" title="Colunas anteriores">◀</button><button class="b-sm" onclick="rolarLista(1)" title="Colunas seguintes">▶</button></span>
+    </div>
+    <div class="hscroll" id="hsTop"><div></div></div>
+    <div class="tablewrap" id="lWrap">
       <table>
-        <thead><tr>
-          <th data-k="distribuicao">Distribuição</th><th data-k="dataEntrada">Data Entrada</th><th data-k="nPedido">N.º Pedido</th>
-          <th data-k="titular">Titular</th><th data-k="embarcacao">Embarcação</th><th data-k="cjId">Conj. Identificação</th><th data-k="pais">País</th>
-          <th>Solicitado (área: artes)</th><th>Docs</th><th data-k="tempo">Tempo DRP</th><th data-k="decisao">Decisão</th>
-          <th data-k="dtEmissao">Dt. Emissão</th><th data-k="validade">Validade</th>
-        </tr></thead>
+        <thead><tr id="thLista"></tr></thead>
         <tbody id="tb"></tbody>
       </table>
     </div>
@@ -1682,15 +1708,8 @@ function render(){
   });
   $$("th[data-k]").forEach(th=>{th.classList.toggle("sorted",th.dataset.k===ordem.k);th.dataset.arrow=ordem.dir>0?"▲":"▼"});
 
-  const tag=d=>d==="Autorizado"?'<span class="tag t-ok">✔ Autorizado</span>':d==="Indeferido"?'<span class="tag t-bad">✖ Indeferido</span>':d==="Concluído"?'<span class="tag t-neu">■ Concluído</span>':'<span class="tag t-pend">Pendente</span>';
-  const valTag=r=>{if(!r.validade)return"";const e=estadoValidade(r);
-    return fmt(r.validade)+(e==="expirado"?' <span class="tag t-bad">Expirado</span>':e==="expira"?' <span class="tag t-pend">A expirar</span>':"")};
-  const tempoTxt=r=>{const t=du(r.dtDRP,r.dtDRPM);if(t!==null)return t+" d.ú.";if(r.dtDRP)return `<span class="${parado(r)?"late":"small"}" ${parado(r)?'title="Acima do limite de dias na DRP"':""}>${parado(r)?"⏰ ":""}na DRP (${du(r.dtDRP,hoje())} d.ú.)</span>`;return""};
-  $("#tb").innerHTML=lst.length?lst.map(r=>`<tr onclick="abrir('${r.id}')">
-    <td>${(e=>e.length?`<span class="presmark" title="Em edição por ${esc(e.map(x=>x.n||x.e).join(", "))}">✎</span>`:"")(editoresDe(r.id))}${dupSet().has(r.id)?'<span class="dupmark" title="Possível duplicado (distribuição, n.º pedido ou embarcação+data iguais a outro pedido)">⚠</span>':""}<b>${esc(r.distribuicao)}</b></td><td>${fmt(r.dataEntrada)}</td><td>${esc(r.nPedido)}</td><td>${esc(r.titular)}</td>
-    <td>${esc(r.embarcacao)}</td><td>${esc(r.cjId)}</td><td>${esc(r.pais)}</td><td>${htmlMap(mapa(r,"sol"))}${r.periodoIni||r.periodoFim?`<div class="small">📅 ${fmt(r.periodoIni)||"…"} a ${fmt(r.periodoFim)||"…"}</div>`:""}</td>
-    <td>${docsCel(r)}</td><td>${tempoTxt(r)}</td><td>${tag(r.decisao)}${ehAdenda(r)?`<div><span class="tag t-ad">Adenda à ${esc(r.adendaDe)}</span></div>`:r.decisao==="Autorizado"&&r.nAut?`<div class="small">N.º ${esc(r.nAut)}${adendasDe(r).length?` · <b>${adendasDe(r).length} adenda${adendasDe(r).length>1?"s":""}</b>`:""}</div>`:""}</td><td>${dtEmiCel(r)}</td><td>${r.decisao==="Autorizado"?valTag(vigente(r)):""}</td></tr>`).join("")
-    :`<tr><td colspan="13" class="empty">${primeiraCarga?"A carregar…":dados.length?"Nenhum pedido corresponde à pesquisa.":"Ainda não há pedidos. Clique em “+ Novo pedido”."}</td></tr>`;
+  $("#tb").innerHTML=lst.length?lst.map(linhaLista).join("")
+    :`<tr><td colspan="${LCOLS.length}" class="empty"><span>${primeiraCarga?"A carregar…":dados.length?"Nenhum pedido corresponde à pesquisa.":"Ainda não há pedidos. Clique em “+ Novo pedido”."}</span></td></tr>`;
   rotularLista();
   $("#info").textContent=`${lst.length} de ${dados.length} pedidos${n||F.q?" (pesquisa ativa)":""}.`;
   $("#stats").innerHTML=statsHTML(lst);
@@ -1861,13 +1880,75 @@ function toggleMenu(forcar){const h=document.querySelector("header"),ab=forcar!=
   h.classList.toggle("aberto",ab);$("#menuBtn").setAttribute("aria-expanded",ab);$("#menuBtn").textContent=ab?"✕ Fechar":"☰ Menu"}
 // fecha o menu depois de escolher uma ação
 document.addEventListener("click",e=>{const h=document.querySelector("header");if(h&&h.classList.contains("aberto")&&e.target.closest("#acts button"))toggleMenu(false)});
-const COLS_LISTA=[["c-dist","Distribuição"],["c-ent","Data Entrada"],["c-np","N.º Pedido"],["c-tit","Titular"],["c-emb","Embarcação"],["c-cj","Conj. Identificação"],["c-pais","País"],
-  ["c-sol","Solicitado"],["c-docs","Docs"],["c-tdrp","Tempo DRP"],["c-dec","Decisão"],["c-emi","Dt. Emissão"],["c-val","Validade"]];
-function rotularLista(){
-  $$("#lista thead th").forEach((th,i)=>{if(COLS_LISTA[i])th.classList.add(COLS_LISTA[i][0])});
-  $$("#tb tr").forEach(tr=>{const td=tr.children;if(td.length<COLS_LISTA.length)return;
-    COLS_LISTA.forEach(([c,l],i)=>{const x=td[i];x.classList.add(c);x.dataset.label=l;if(!x.textContent.trim())x.classList.add("vazio")})});
+const nl2=x=>esc(x||"").replace(/\n/g,"<br>");
+const longo=x=>x?`<div class="lt" title="${esc(x)}">${nl2(x)}</div>`:"";
+const quemQuando=(n,t)=>n||t?`${esc(n||"—")}${t?`<div class="small">${new Date(t).toLocaleString("pt-PT")}</div>`:""}`:"";
+const tagDec=d=>d==="Autorizado"?'<span class="tag t-ok">✔ Autorizado</span>':d==="Indeferido"?'<span class="tag t-bad">✖ Indeferido</span>':d==="Concluído"?'<span class="tag t-neu">■ Concluído</span>':'<span class="tag t-pend">Pendente</span>';
+function tempoDRPcel(r){const t=du(r.dtDRP,r.dtDRPM);if(t!==null)return t+" d.ú.";if(r.dtDRP)return `<span class="${parado(r)?"late":"small"}" ${parado(r)?'title="Acima do limite de dias na DRP"':""}>${parado(r)?"⏰ ":""}na DRP (${du(r.dtDRP,hoje())} d.ú.)</span>`;return""}
+function validadeCel(r){if(r.decisao!=="Autorizado")return"";const v=vigente(r);if(!v.validade)return"";const e=estadoValidade(v);
+  return fmt(v.validade)+(e==="expirado"?' <span class="tag t-bad">Expirado</span>':e==="expira"?' <span class="tag t-pend">A expirar</span>':"")}
+/* Colunas da lista: [classe, rótulo, chave de ordenação, conteúdo, opções] — opções: c=aparece nos cartões, w=texto longo, g=início de grupo */
+const LCOLS=[
+ ["c-dist","Distribuição","distribuicao",r=>`${(e=>e.length?`<span class="presmark" title="Em edição por ${esc(e.map(x=>x.n||x.e).join(", "))}">✎</span>`:"")(editoresDe(r.id))}${dupSet().has(r.id)?'<span class="dupmark" title="Possível duplicado (distribuição, n.º pedido ou embarcação+data iguais a outro pedido)">⚠</span>':""}<b>${esc(r.distribuicao)}</b>`,"c"],
+ ["c-tipo","Tipo de pedido","tipoPedido",r=>ehAdenda(r)?`<span class="tag t-ad">Adenda à ${esc(r.adendaDe)}</span>`:"Novo","c"],
+ ["c-ent","Data Entrada","dataEntrada",r=>fmt(r.dataEntrada),"c"],
+ ["c-np","N.º Pedido","nPedido",r=>esc(r.nPedido)],
+ ["c-tit","Titular","titular",r=>esc(r.titular),"cg"],
+ ["c-treq","Tipologia do requerente","tipoReq",r=>esc(r.tipoReq)],
+ ["c-nif","NIF / NIPC","nif",r=>esc(r.nif)],
+ ["c-mail","Email","email",r=>esc(r.email)],
+ ["c-tel","Telefone","telefone",r=>esc(r.telefone)],
+ ["c-mor","Morada","morada",r=>longo(r.morada),"w"],
+ ["c-rep","Representante","representante",r=>esc(r.representante)],
+ ["c-emb","Embarcação","embarcacao",r=>esc(r.embarcacao),"cg"],
+ ["c-cj","Conj. Identificação","cjId",r=>esc(r.cjId)],
+ ["c-pais","País","pais",r=>esc(r.pais)],
+ ["c-docs","Documentos",null,r=>docsCel(r)+(r.docOutro&&(r.docs||[]).includes("Outro")?`<div class="small">Outro: ${esc(r.docOutro)}</div>`:""),"g"],
+ ["c-sol","Solicitado (área: artes)",null,r=>htmlMap(mapa(r,"sol")),"cg"],
+ ["c-per","Período pedido","periodoIni",r=>r.periodoIni||r.periodoFim?`${fmt(r.periodoIni)||"…"} a ${fmt(r.periodoFim)||"…"}`:"","c"],
+ ["c-par","Pareceres",null,r=>longo(r.pareceres),"wg"],
+ ["c-drp","Dt. envio DRP","dtDRP",r=>fmt(r.dtDRP)],
+ ["c-drpm","Dt. envio DRPM","dtDRPM",r=>fmt(r.dtDRPM)],
+ ["c-tdrp","Tempo DRP","tempo",tempoDRPcel,"c"],
+ ["c-proc","Dt. processamento","dtProc",r=>fmt(r.dtProc)],
+ ["c-emi","Dt. emissão","dtEmissao",r=>{const e=dtAss(r);return e?(r.decisao==="Indeferido"?`<span class="small">Ofício</span> ${fmt(e)}`:fmt(e)):""},"c"],
+ ["c-env","Dt. envio ao requerente","dtEnvio",r=>r.dtEnvio?fmt(r.dtEnvio):dtAss(r)&&r.decisao!=="Pendente"?'<span class="small" style="color:var(--warn)">por enviar</span>':""],
+ ["c-tproc","Até processamento",null,r=>{const t=temposDe(r);return t.proc===null?"":t.proc+" d.ú."+(t.semDrp!==null&&t.semDrp!==t.proc?`<div class="small">${t.semDrp} sem DRP</div>`:"")}],
+ ["c-ttot","Tempo total",null,r=>{const t=temposDe(r);return t.env===null?"":t.env+" d.ú."}],
+ ["c-dec","Decisão","decisao",r=>tagDec(r.decisao),"cg"],
+ ["c-naut","N.º Autorização","nAut",r=>r.decisao==="Autorizado"&&r.nAut?esc(r.nAut)+(adendasDe(r).length?`<div class="small"><b>${adendasDe(r).length} adenda${adendasDe(r).length>1?"s":""}</b></div>`:""):"","c"],
+ ["c-aut","Autorizado (área: artes)",null,r=>r.decisao==="Autorizado"?htmlMap(mapa(r,"aut")):""],
+ ["c-val","Validade","validade",validadeCel,"c"],
+ ["c-just","Justificação",null,r=>longo(r.decisao==="Indeferido"?r.justificacao:r.decisao==="Concluído"?r.justConcl:""),"w"],
+ ["c-obs","Observações",null,r=>longo(r.observacoes),"wg"],
+ ["c-reg","Registado por","criado",r=>quemQuando(r.criadoPor,r.criado),"g"],
+ ["c-alt","Última alteração","alterado",r=>quemQuando(r.alteradoPor,r.alterado)]
+];
+$("#thLista").innerHTML=LCOLS.map(([c,l,k,,o=""])=>`<th class="${c}${o.includes("g")?" grp":""}"${k?` data-k="${k}"`:""}>${l}</th>`).join("");
+function linhaLista(r){
+  return `<tr onclick="abrir('${r.id}')">`+LCOLS.map(([c,l,,f,o=""])=>{const h=f(r)||"";
+    return `<td class="${c}${o.includes("c")?" cc":""}${o.includes("w")?" w":""}${o.includes("g")?" grp":""}${h.replace(/<[^>]*>/g,"").trim()?"":" vazio"}" data-label="${l}">${h}</td>`}).join("")+"</tr>";
 }
+function rotularLista(){ajustarBarra()}
+/* barra de deslocamento horizontal (em cima, sincronizada com a de baixo) */
+function ajustarBarra(){
+  const w=$("#lWrap"),t=$("#hsTop");if(!w||!t)return;
+  t.firstElementChild.style.width=w.scrollWidth+"px";
+  const ha=w.scrollWidth>w.clientWidth+2;
+  t.style.display=ha?"":"none";$(".lbar .hbtns").style.display=ha?"":"none";$("#lDica").style.visibility=ha?"":"hidden";
+}
+(()=>{const w=$("#lWrap"),t=$("#hsTop");let s=0;
+  w.addEventListener("scroll",()=>{if(s===2){s=0;return}s=1;t.scrollLeft=w.scrollLeft});
+  t.addEventListener("scroll",()=>{if(s===1){s=0;return}s=2;w.scrollLeft=t.scrollLeft});
+  addEventListener("resize",()=>ajustarBarra());})();
+function rolarLista(d){const w=$("#lWrap");w.scrollBy({left:d*Math.max(200,w.clientWidth*.7),behavior:"smooth"})}
+function setVista(v){
+  $("#lista").classList.toggle("cartoes",v==="cartoes");
+  $("#vTab").classList.toggle("on",v!=="cartoes");$("#vCar").classList.toggle("on",v==="cartoes");
+  try{localStorage.setItem("rampap_vista",v)}catch(e){}
+  ajustarBarra();
+}
+try{if(localStorage.getItem("rampap_vista")==="cartoes")setVista("cartoes")}catch(e){}
 function tab(t){
   const T={lista:"#tabL",graficos:"#tabG",reciclagem:"#tabR",utilizadores:"#tabU"};
   Object.entries(T).forEach(([k,b])=>{$("#"+k).classList.toggle("hide",k!==t);$(b).classList.toggle("on",k===t)});
@@ -2141,14 +2222,22 @@ function ordenados(lst){
 function imprimirListagem(){
   const F=getFiltros(),lst=ordenados(filtrar(F));
   if(!lst.length){toast("Não há pedidos para imprimir");return}
-  const j=a=>esc((a||[]).join(", "));
-  const linhas=lst.map(r=>{const t=du(r.dtDRP,r.dtDRPM);return `<tr><td>${esc(r.distribuicao)}</td><td>${fmt(r.dataEntrada)}</td><td>${esc(r.nPedido)}</td><td>${esc(r.titular)}</td>
-    <td>${esc(r.embarcacao)}</td><td>${esc(r.cjId)}</td><td>${esc(r.pais)}</td><td>${esc(txtMap(mapa(r,"sol")))}</td><td>${esc(docsTxt(r)||r.documentos||"")}</td><td>${fmt(r.dtDRP)}</td><td>${fmt(r.dtDRPM)}</td>
-    <td>${t===null?(r.dtDRP?"na DRP":""):t}</td><td>${esc(r.decisao||"Pendente")}${r.decisao==="Autorizado"&&r.nAut?"<br>N.º "+esc(r.nAut):""}</td><td>${esc(txtMap(mapa(r,"aut")))}</td><td>${fmt(dtAss(r))}</td><td>${fmt(r.dtEnvio)}</td><td>${r.decisao==="Autorizado"?fmt(r.validade):""}</td></tr>`}).join("");
+  const L=(l,v)=>v?`<div><i>${l}:</i> ${v}</div>`:"",T=x=>nl2(x),D=x=>fmt(x);
+  const mp=m=>esc(txtMap(m,"\n")).replace(/\n/g,"<br>");
+  const linhas=lst.map(r=>{const t=du(r.dtDRP,r.dtDRPM),tp=temposDe(r),dec=r.decisao||"Pendente";
+    return `<tr>
+    <td><b class="d">${esc(r.distribuicao)}</b>${L("Tipo",ehAdenda(r)?"Adenda à "+esc(r.adendaDe):"Novo")}${L("Entrada",D(r.dataEntrada))}${L("N.º pedido",esc(r.nPedido))}</td>
+    <td><b>${esc(r.titular)}</b>${L("Tipologia",esc(r.tipoReq))}${L("NIF",esc(r.nif))}${L("Morada",T(r.morada))}${L("Email",esc(r.email))}${L("Tel.",esc(r.telefone))}${L("Repres.",esc(r.representante))}</td>
+    <td><b>${esc(r.embarcacao)}</b>${L("CJ",esc(r.cjId))}${L("País",esc(r.pais))}${L("Docs",esc(docsTxt(r)||r.documentos||""))}</td>
+    <td>${mp(mapa(r,"sol"))}${L("Período",r.periodoIni||r.periodoFim?`${D(r.periodoIni)||"…"} a ${D(r.periodoFim)||"…"}`:"")}</td>
+    <td>${L("Pareceres",T(r.pareceres))}${L("Envio DRP",D(r.dtDRP))}${L("Envio DRPM",D(r.dtDRPM))}${L("Tempo DRP",t===null?(r.dtDRP?"na DRP ("+du(r.dtDRP,hoje())+" d.ú.)":""):t+" d.ú.")}${L("Processamento",D(r.dtProc))}${L(dec==="Indeferido"?"Ofício":"Emissão",D(dtAss(r)))}${L("Envio requerente",D(r.dtEnvio))}${L("Até process.",tp.proc===null?"":tp.proc+" d.ú."+(tp.semDrp!==null&&tp.semDrp!==tp.proc?` (${tp.semDrp} sem DRP)`:""))}${L("Tempo total",tp.env===null?"":tp.env+" d.ú.")}</td>
+    <td><b>${esc(dec)}</b>${dec==="Autorizado"?L("N.º",esc(r.nAut))+(mapa(r,"aut")&&Object.keys(mapa(r,"aut")).length?`<div><i>Autorizado:</i><br>${mp(mapa(r,"aut"))}</div>`:"")+L("Validade",D(vigente(r).validade||r.validade))+(adendasDe(r).length?L("Adendas",adendasDe(r).length):""):""}${dec==="Indeferido"?L("Justificação",T(r.justificacao)):""}${dec==="Concluído"?L("Justificação",T(r.justConcl)):""}</td>
+    <td>${T(r.observacoes)}</td>
+    <td>${L("Registo",esc(r.criadoPor||"")+(r.criado?" "+new Date(r.criado).toLocaleDateString("pt-PT"):""))}${L("Alterado",esc(r.alteradoPor||"")+(r.alterado?" "+new Date(r.alterado).toLocaleDateString("pt-PT"):""))}</td></tr>`}).join("");
   const n=s=>lst.filter(r=>(r.decisao||"Pendente")===s).length;
-  imprimirHTML(`<div class="pf">${cabecalhoPrint("Rampa-P — Listagem",`<b>Critérios:</b> ${esc(descreverFiltros(F))}<br><b>${lst.length}</b> pedidos — ${n("Pendente")} pendentes, ${n("Autorizado")} autorizados, ${n("Indeferido")} indeferidos`)}
-   <table class="lst"><thead><tr><th>Distribuição</th><th>Data Entrada</th><th>N.º Pedido</th><th>Titular</th><th>Embarcação</th><th>Conj. Ident.</th><th>País</th><th>Solicitado (área: artes)</th><th>Docs</th>
-   <th>Envio DRP</th><th>Envio DRPM</th><th>Dias DRP</th><th>Decisão</th><th>Autorizado (área: artes)</th><th>Dt. Emissão</th><th>Envio</th><th>Validade</th></tr></thead><tbody>${linhas}</tbody></table><p class="sub">Artes: ${esc(LEGENDA)}</p></div>`,true);
+  imprimirHTML(`<div class="pf">${cabecalhoPrint("Rampa-P — Listagem",`<b>Critérios:</b> ${esc(descreverFiltros(F))}<br><b>${lst.length}</b> pedidos — ${n("Pendente")} pendentes, ${n("Autorizado")} autorizados, ${n("Indeferido")} indeferidos, ${n("Concluído")} concluídos`)}
+   <table class="lst"><colgroup><col style="width:11%"><col style="width:16%"><col style="width:11%"><col style="width:11%"><col style="width:16%"><col style="width:14%"><col style="width:12%"><col style="width:9%"></colgroup>
+   <thead><tr><th>Pedido</th><th>Titular / requerente</th><th>Embarcação e documentos</th><th>Solicitado (área: artes) e período</th><th>Instrução</th><th>Decisão</th><th>Observações</th><th>Registo</th></tr></thead><tbody>${linhas}</tbody></table><p class="sub">Artes: ${esc(LEGENDA)}</p></div>`,true);
 }
 function imprimirRelatorio(){
   if(typeof Chart==="undefined"){toast("Os gráficos não estão disponíveis");return}
